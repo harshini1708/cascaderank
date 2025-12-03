@@ -1,0 +1,116 @@
+# Model Registry
+# Lists every ML model used in the pipeline, its source, expected latency,
+# and which pipeline stage uses it. Critical for reproducibility and ops.
+
+models:
+  # ── Embedding Models ──────────────────────────────────────────
+  embedding_fast:
+    name: "sentence-transformers/all-MiniLM-L6-v2"
+    source: huggingface
+    dimension: 384
+    max_seq_length: 256
+    expected_latency_ms: 5
+    pipeline_stage: "ingestion.embedder"
+    description: "Fast bi-encoder for candidate retrieval. Good speed/quality tradeoff."
+
+  embedding_quality:
+    name: "sentence-transformers/all-mpnet-base-v2"
+    source: huggingface
+    dimension: 768
+    max_seq_length: 384
+    expected_latency_ms: 15
+    pipeline_stage: "ingestion.embedder"
+    description: "High-quality bi-encoder. Use for re-embedding or quality-critical paths."
+
+  # ── NER Model ─────────────────────────────────────────────────
+  ner:
+    name: "dslim/bert-base-NER"
+    source: huggingface
+    labels: ["PER", "ORG", "LOC", "MISC"]
+    expected_latency_ms: 10
+    pipeline_stage: "ingestion.ner_extractor"
+    description: "BERT-based NER for person, org, location, misc entity extraction."
+
+  # ── Zero-shot Classification ──────────────────────────────────
+  topic_classifier:
+    name: "facebook/bart-large-mnli"
+    source: huggingface
+    expected_latency_ms: 50
+    pipeline_stage: "ingestion.topic_classifier"
+    description: "Zero-shot topic classification. No training data needed."
+
+  # ── Cross-encoder Reranker ────────────────────────────────────
+  cross_encoder:
+    name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    source: huggingface
+    expected_latency_ms: 10  # per pair
+    pipeline_stage: "ranking.llm_reranker"
+    description: "Fast cross-encoder for pairwise relevance scoring at Stage 3."
+
+  # ── LLM for Enrichment ───────────────────────────────────────
+  llm_local:
+    name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    source: huggingface
+    expected_latency_ms: 500
+    pipeline_stage: "ingestion.llm_enricher"
+    description: "Lightweight local LLM for article enrichment (summary, key phrases, sentiment)."
+
+  llm_openai:
+    name: "gpt-4o-mini"
+    source: openai
+    expected_latency_ms: 800
+    pipeline_stage: "ingestion.llm_enricher"
+    description: "OpenAI model for high-quality enrichment. Requires API key."
+
+  # ── Ranking Model ─────────────────────────────────────────────
+  lightweight_ranker:
+    name: "LightGBM LambdaRank"
+    source: trained
+    expected_latency_ms: 1  # per candidate batch
+    pipeline_stage: "ranking.lightweight_ranker"
+    description: "Feature-based ranker trained on MIND click data. Optimizes nDCG@10."
+
+# ── Source Reputation Tiers ─────────────────────────────────────
+# Used by quality_scorer.py for publisher reputation signal.
+source_tiers:
+  tier_1:  # Premium publishers
+    - "The New York Times"
+    - "The Washington Post"
+    - "Reuters"
+    - "Associated Press"
+    - "BBC News"
+    - "The Wall Street Journal"
+    - "Bloomberg"
+    - "The Guardian"
+    - "CNN"
+    - "NPR"
+  tier_2:  # Established publishers
+    - "USA Today"
+    - "Fox News"
+    - "CBS News"
+    - "NBC News"
+    - "ABC News"
+    - "Politico"
+    - "The Hill"
+    - "Forbes"
+    - "Business Insider"
+    - "TechCrunch"
+  tier_3:  # Other known publishers
+    - "Huffington Post"
+    - "BuzzFeed News"
+    - "Vice"
+    - "Vox"
+    - "The Verge"
+    - "Wired"
+    - "Mashable"
+    - "MSN"
+
+# ── Latency Budgets ────────────────────────────────────────────
+# Per-stage latency targets for the serving path (P95).
+latency_budgets_ms:
+  cache_lookup: 5
+  candidate_generation: 50
+  lightweight_ranking: 20
+  llm_reranking: 200
+  diversity_filtering: 5
+  total_e2e: 300
