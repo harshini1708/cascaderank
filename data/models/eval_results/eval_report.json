@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-02-24T03:32:18",
+  "num_configs": 2,
+  "results": {
+    "lightgbm_ranker": {
+      "metrics": {
+        "auc": {
+          "mean": 0.4679,
+          "std": 0.2305,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "hit_rate@10": {
+          "mean": 0.88,
+          "std": 0.325,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "hit_rate@5": {
+          "mean": 0.64,
+          "std": 0.48,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "mrr": {
+          "mean": 0.4063,
+          "std": 0.3437,
+          "min": 0.0667,
+          "max": 1.0,
+          "count": 75
+        },
+        "ndcg@10": {
+          "mean": 0.3983,
+          "std": 0.2456,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "ndcg@5": {
+          "mean": 0.275,
+          "std": 0.2676,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "precision@5": {
+          "mean": 0.1973,
+          "std": 0.1918,
+          "min": 0.0,
+          "max": 0.8,
+          "count": 75
+        }
+      },
+      "num_sessions": 75,
+      "total_latency_ms": 16.0,
+      "per_session_latency_ms": 0.2,
+      "extra": {}
+    },
+    "random_baseline": {
+      "metrics": {
+        "auc": {
+          "mean": 0.4839,
+          "std": 0.2277,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "hit_rate@10": {
+          "mean": 0.92,
+          "std": 0.2713,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "hit_rate@5": {
+          "mean": 0.6533,
+          "std": 0.4759,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "mrr": {
+          "mean": 0.402,
+          "std": 0.3182,
+          "min": 0.0667,
+          "max": 1.0,
+          "count": 75
+        },
+        "ndcg@10": {
+          "mean": 0.4053,
+          "std": 0.2085,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "ndcg@5": {
+          "mean": 0.2724,
+          "std": 0.243,
+          "min": 0.0,
+          "max": 1.0,
+          "count": 75
+        },
+        "precision@5": {
+          "mean": 0.1947,
+          "std": 0.1758,
+          "min": 0.0,
+          "max": 0.6,
+          "count": 75
+        }
+      },
+      "num_sessions": 75,
+      "total_latency_ms": 3.0,
+      "per_session_latency_ms": 0.0,
+      "extra": {}
+    }
+  }
+}

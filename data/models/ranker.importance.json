@@ -1,0 +1,19 @@
+{
+  "cosine_similarity": 3450.265913590789,
+  "freshness_hours": 2233.044504120946,
+  "category_match": 294.28859181702137,
+  "top_category_score": 279.9467132091522,
+  "entity_count": 0.0,
+  "entity_overlap": 0.0,
+  "freshness_decay": 0.0,
+  "has_abstract": 0.0,
+  "hour_of_day_norm": 0.0,
+  "interaction_count_norm": 0.0,
+  "quality_score": 0.0,
+  "source_ann": 0.0,
+  "source_editorial": 0.0,
+  "source_popularity": 0.0,
+  "source_tier": 0.0,
+  "topic_overlap": 0.0,
+  "word_count_norm": 0.0
+}
